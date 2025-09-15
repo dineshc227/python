@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway+Dots&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <title>Python Cheat Sheet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<button class="floating-mail-btn" id="floatingMailBtn">
+    <i class="fas fa-paper-plane"></i> Mail Me
+</button>
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <span class="close" id="closePopup">&times;</span>
+        <h2>Hello!</h2>
+        <p>If you need support and help, feel free to mail me here:</p>
+        <a href="mailto:challadinesh17@outlook.com" class="email-link">
+            <i class="fas fa-paper-plane"></i> Send Email
+        </a>
+    </div>
+</div>
+
+<body class="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-white mb-4">Python Cheat Sheet</h1>
+            <p class="text-lg text-gray-300">A one-page reference for Python 3 programming language</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <aside class="lg:col-span-1">
+                <div class="toc">
+                    <h2 class="text-xl font-semibold text-white mb-4">Table of Contents</h2>
+                    <ul class="space-y-2">
+                        <li><a href="#getting-started" class="hover:underline">Getting Started</a></li>
+                        <li><a href="#data-types" class="hover:underline">Built-in Data Types</a></li>
+                        <li><a href="#strings" class="hover:underline">Strings</a></li>
+                        <li><a href="#f-strings" class="hover:underline">F-Strings</a></li>
+                        <li><a href="#lists" class="hover:underline">Lists</a></li>
+                        <li><a href="#flow-control" class="hover:underline">Flow Control</a></li>
+                        <li><a href="#loops" class="hover:underline">Loops</a></li>
+                        <li><a href="#comprehensions" class="hover:underline">Comprehensions</a></li>
+                        <li><a href="#functions" class="hover:underline">Functions</a></li>
+                        <li><a href="#modules" class="hover:underline">Modules</a></li>
+                        <li><a href="#file-handling" class="hover:underline">File Handling</a></li>
+                        <li><a href="#classes" class="hover:underline">Classes & Inheritance</a></li>
+                        <li><a href="#type-hints" class="hover:underline">Type Hints</a></li>
+                    </ul>
+                </div>
+            </aside>
+            <main class="lg:col-span-3 space-y-12">
+                <section id="getting-started">
+                    <h2 class="section-header text-xl font-semibold text-white">Getting Started</h2>
+                    <div class="definition">Fundamental concepts and basic syntax to begin programming in Python.</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Introduction</h3>
+                            <div class="definition">Links to Linux & Git for learning and reference.</div>
+                            <ul class="list-disc list-inside text-gray-300">
+                                <li><a href="https://www.iamdinesh.xyz/" target="_blank"
+                                        class="text-blue-400 hover:underline">My Portfolio</a></li>
+                                <li><a href="https://profile.iamdinesh.xyz/" target="_blank"
+                                        class="text-blue-400 hover:underline">GitHub Profile</a></li>
+                                <li><a href="https://linux.iamdinesh.xyz/" target="_blank"
+                                        class="text-blue-400 hover:underline">Learn Linux</a></li>
+                                <li><a href="https://git.iamdinesh.xyz/" target="_blank"
+                                        class="text-blue-400 hover:underline">Learn Git</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Hello World</h3>
+                            <div class="definition">A simple program to print "Hello, World!" to the console,
+                                demonstrating basic output.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">print("Hello, World!")</pre>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-2">The famous "Hello World" program in Python</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Variables</h3>
+                            <div class="definition">Named storage for data, dynamically typed, assigned with a value at
+                                creation.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">age = 18      # age is of type int
+name = "Dinesh" # name is now of type str
+print(name)</pre>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-2">Python can't declare a variable without assignment.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Data Types</h3>
+                            <div class="definition">Built-in types for storing different kinds of data in Python.</div>
+                            <table class="w-full text-gray-300 text-sm">
+                                <tr>
+                                    <td><code>str</code></td>
+                                    <td>Text</td>
+                                </tr>
+                                <tr>
+                                    <td><code>int</code>, <code>float</code>, <code>complex</code></td>
+                                    <td>Numeric</td>
+                                </tr>
+                                <tr>
+                                    <td><code>list</code>, <code>tuple</code>, <code>range</code></td>
+                                    <td>Sequence</td>
+                                </tr>
+                                <tr>
+                                    <td><code>dict</code></td>
+                                    <td>Mapping</td>
+                                </tr>
+                                <tr>
+                                    <td><code>set</code>, <code>frozenset</code></td>
+                                    <td>Set</td>
+                                </tr>
+                                <tr>
+                                    <td><code>bool</code></td>
+                                    <td>Boolean</td>
+                                </tr>
+                                <tr>
+                                    <td><code>bytes</code>, <code>bytearray</code>, <code>memoryview</code></td>
+                                    <td>Binary</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Slicing String</h3>
+                            <div class="definition">Extracting a substring using index ranges, supporting negative
+                                indices and steps.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">msg = "Hello, World!"
+print(msg[2:5])</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Lists</h3>
+                            <div class="definition">Ordered, mutable collections of items, supporting various operations
+                                like appending.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">mylist = []
+mylist.append(1)
+mylist.append(2)
+for item in mylist:
+    print(item) # prints out 1,2</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">If Else</h3>
+                            <div class="definition">Conditional statements to execute code based on whether a condition
+                                is true or false.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">num = 200
+if num > 0:
+    print("num is greater than 0")
+else:
+    print("num is not greater than 0")</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Loops</h3>
+                            <div class="definition">Iterate over sequences or repeat code until a condition is met.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">for item in range(6):
+    if item == 3: break
+    print(item)
+else:
+    print("Finally finished!")</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Functions</h3>
+                            <div class="definition">Reusable blocks of code that perform a specific task, accepting
+                                inputs and returning outputs.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">def my_function():
+    print("Hello from a function")
+my_function()</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">File Handling</h3>
+                            <div class="definition">Operations to read from and write to files, managing file content
+                                efficiently.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">with open("myfile.txt", "r", encoding='utf8') as file:
+    for line in file:
+        print(line)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Arithmetic</h3>
+                            <div class="definition">Basic mathematical operations like addition, subtraction,
+                                multiplication, and division.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">result = 10 + 30 # => 40
+result = 40 - 10 # => 30
+result = 50 * 5  # => 250
+result = 16 / 4  # => 4.0 (Float Division)
+result = 16 // 4 # => 4 (Integer Division)
+result = 25 % 2  # => 1
+result = 5 ** 3  # => 125</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Plus-Equals</h3>
+                            <div class="definition">Shorthand for incrementing a variable or concatenating strings.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">counter = 0
+counter += 10           # => 10
+counter = 0
+counter = counter + 10  # => 10
+message = "Part 1."
+message += "Part 2."</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">f-Strings</h3>
+                            <div class="definition">Formatted string literals for embedding expressions inside strings
+                                (Python 3.6+).</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">website = 'cheatsheets.zip'
+f"Hello, {website}"
+num = 10
+f'{num} + 10 = {num + 10}'</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="data-types">
+                    <h2 class="section-header text-xl font-semibold text-white">Built-in Data Types</h2>
+                    <div class="definition">Core data structures in Python for storing and manipulating different types
+                        of data.</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Strings</h3>
+                            <div class="definition">Sequences of characters, enclosed in single, double, or triple
+                                quotes for text data.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">hello = "Hello World"
+hello = 'Hello World'
+multi_string = """Multiline Strings
+Lorem ipsum dolor sit amet,
+consectetur adipiscing elit """</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Numbers</h3>
+                            <div class="definition">Numeric types including integers, floating-point numbers, and
+                                complex numbers.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">x = 1    # int
+y = 2.8  # float
+z = 1j   # complex
+print(type(x))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Booleans</h3>
+                            <div class="definition">Logical values representing True or False, used in conditional
+                                statements.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">my_bool = True
+my_bool = False
+bool(0)     # => False
+bool(1)     # => True</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Lists</h3>
+                            <div class="definition">Ordered, mutable collections that can store mixed data types.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">list1 = ["apple", "banana", "cherry"]
+list2 = [True, False, False]
+list3 = [1, 5, 7, 9, 3]
+list4 = list((1, 5, 7, 9, 3))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Tuple</h3>
+                            <div class="definition">Ordered, immutable collections, often used for fixed data sequences.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">my_tuple = (1, 2, 3)
+my_tuple = tuple((1, 2, 3))
+tupla = (1, 2, 3, 'python')
+print(tupla[0])       # Output: 1
+print(tupla.count(1)) # Count occurrences
+print(tupla.index(2)) # Find index
+tupla1 = (1, 2, 3)
+tupla2 = ('a', 'b')
+print(len(tupla1))       # Output: 3
+print(2 in tupla1)       # Output: True
+print(tupla1 + tupla2)   # Output: (1, 2, 3, 'a', 'b')
+print(tupla1[1:])        # Output: (2, 3)
+a, b, c, d = tupla   # unpacking</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Set</h3>
+                            <div class="definition">Unordered collections of unique items, useful for eliminating
+                                duplicates.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">set1 = {"a", "b", "c"}
+set2 = set(("a", "b", "c"))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Dictionary</h3>
+                            <div class="definition">Key-value pair collections for mapping unique keys to values.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">empty_dict = {}
+a = {"one": 1, "two": 2, "three": 3}
+a["one"]
+a.keys()
+a.values()
+a.update({"four": 4})
+a['four']</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Casting</h3>
+                            <div class="definition">Converting data from one type to another, such as int to float or
+                                string.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">x = int(1)   # x will be 1
+y = int(2.8) # y will be 2
+z = int("3") # z will be 3
+x = float(1)     # x will be 1.0
+y = float(2.8)   # y will be 2.8
+z = float("3")   # z will be 3.0
+w = float("4.2") # w will be 4.2
+x = str("s1") # x will be 's1'
+y = str(2)    # y will be '2'
+z = str(3.0)  # z will be '3.0'</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="strings">
+                    <h2 class="section-header text-xl font-semibold text-white">Strings</h2>
+                    <div class="definition">Techniques for manipulating and formatting text data in Python.</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Array-like</h3>
+                            <div class="definition">Accessing individual characters in a string using index positions.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">hello = "Hello, World"
+print(hello[1])
+print(hello[-1])</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Looping</h3>
+                            <div class="definition">Iterating over each character in a string using a loop.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">for char in "foo":
+    print(char)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Slicing String</h3>
+                            <div class="definition">Extracting parts of a string using start, end, and step indices.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">s = 'mybacon'
+print(s[2:5])
+print(s[0:2])
+print(s[:2])
+print(s[2:])
+print(s[:2] + s[2:])
+print(s[:])
+print(s[-5:-1])
+print(s[2:6])
+s = '12345' * 5
+print(s[::5])
+print(s[4::5])
+print(s[::-5])
+print(s[::-1])</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">String Length</h3>
+                            <div class="definition">Counting the number of characters in a string using len().</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">hello = "Hello, World!"
+print(len(hello))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Multiple Copies</h3>
+                            <div class="definition">Repeating a string multiple times using the multiplication operator.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">s = '===+'
+n = 8
+print(s * n)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Check String</h3>
+                            <div class="definition">Checking if a substring exists within a string using in/not in.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">s = 'spam'
+print(s in 'I saw spamalot!')
+print(s not in 'I saw The Holy Grail!')</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Concatenates</h3>
+                            <div class="definition">Combining strings using the + operator or implicit concatenation.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">s = 'spam'
+t = 'egg'
+print(s + t)
+print('spam' 'egg')</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Formatting</h3>
+                            <div class="definition">Inserting values into strings using % operator or format() method.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">name = "Dinesh Chowdary"
+print("Hello, %s!" % name)
+print("%s is %d years old." % (name, 23))
+txt1 = "My name is {fname}, I'm {age}".format(fname="Dines Chowdary", age=36)
+txt2 = "My name is {0}, I'm {1}".format("Dinesh Chowdary", 36)
+txt3 = "My name is {}, I'm {}".format("Dinesh Chowdary", 36)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Input</h3>
+                            <div class="definition">Capturing user input from the console as a string.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">name = input("Enter your name: ")
+print(name)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Join</h3>
+                            <div class="definition">Combining a list of strings into a single string with a separator.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">"#".join(["Dinesh Chowdary", "Peter", "Vicky"])</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Endswith</h3>
+                            <div class="definition">Checking if a string ends with a specified suffix.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">"Hello, world!".endswith("!")</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="f-strings">
+                    <h2 class="section-header text-xl font-semibold text-white">F-Strings (Since Python 3.6+)</h2>
+                    <div class="definition">Advanced string formatting using f-strings for concise and readable
+                        expressions.</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">f-Strings Usage</h3>
+                            <div class="definition">Embedding variables and expressions directly within string literals.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">website = 'cheatsheets.zip'
+f"Hello, {website}"
+num = 10
+f'{num} + 10 = {num + 10}'
+f"""He said {"I'm Dinesh Chowdary"}"""
+f'5 {"{stars}"}'
+f'{{5}} {"stars"}'
+name = 'Eric'
+age = 27
+f"""Hello!
+    I'm {name}.
+    I'm {age}."""</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">f-Strings Fill Align</h3>
+                            <div class="definition">Aligning and padding strings within f-strings using format
+                                specifiers.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">f'{"text":10}'
+f'{"test":*>10}'
+f'{"test":*<10}'
+f'{"test":*^10}'
+f'{12345:0>10}'</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">f-Strings Type</h3>
+                            <div class="definition">Formatting numbers in different bases or notations within f-strings.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">f'{10:b}'
+f'{10:o}'
+f'{200:x}'
+f'{200:X}'
+f'{345600000000:e}'
+f'{65:c}'
+f'{10:#b}'
+f'{10:#o}'
+f'{10:#x}'</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">F-Strings Others</h3>
+                            <div class="definition">Additional formatting options like precision, grouping, and
+                                percentages.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">f'{-12345:0=10}'
+f'{12345:010}'
+f'{-12345:010}'
+import math
+f'{math.pi:.2f}'
+f'{1000000:,.2f}'
+f'{1000000:_.2f}'
+f'{0.25:0%}'
+f'{0.25:.0%}'</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">F-Strings Sign</h3>
+                            <div class="definition">Specifying signs for numbers in f-strings, including positive and
+                                negative.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">f'{12345:+}'
+f'{-12345:+}'
+f'{-12345:+10}'
+f'{-12345:+010}'</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="lists">
+                    <h2 class="section-header text-xl font-semibold text-white">Lists</h2>
+                    <div class="definition">Techniques for creating, manipulating, and iterating over lists.</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Defining</h3>
+                            <div class="definition">Creating lists using literals, constructors, or range functions.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">li1 = []
+li2 = [4, 5, 6]
+li3 = list((1, 2, 3))
+li4 = list(range(1, 11))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Generate</h3>
+                            <div class="definition">Creating lists using comprehensions or filtering functions.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">list(filter(lambda x : x % 2 == 1, range(1, 20)))
+[x ** 2 for x in range (1, 11) if x % 2 == 1]
+[x for x in [3, 4, 5, 6, 7] if x > 5]
+list(filter(lambda x: x > 5, [3, 4, 5, 6, 7]))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Append</h3>
+                            <div class="definition">Adding elements to the end of a list using append().</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">li = []
+li.append(1)
+li.append(2)
+li.append(4)
+li.append(3)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">List Slicing</h3>
+                            <div class="definition">Extracting sublists using start, end, and step indices.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">a_list[start:end]
+a_list[start:end:step]
+a = ['spam', 'egg', 'bacon', 'tomato', 'ham', 'lobster']
+a[2:5]
+a[-5:-2]
+a[1:4]
+a[:4]
+a[0:4]
+a[2:]
+a[2:len(a)]
+a[:]
+a[0:6:2]
+a[1:6:2]
+a[6:0:-2]
+a[::-1]</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Remove</h3>
+                            <div class="definition">Removing elements from a list using pop() or del.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">li = ['bread', 'butter', 'milk']
+li.pop()
+del li[0]</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Access</h3>
+                            <div class="definition">Retrieving elements from a list using index positions.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">li = ['a', 'b', 'c', 'd']
+li[0]
+li[-1]
+li[4]</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Concatenating</h3>
+                            <div class="definition">Combining lists using extend() or the + operator.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">odd = [1, 3, 5]
+odd.extend([9, 11, 13])
+odd = [1, 3, 5]
+odd + [9, 11, 13]</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Sort & Reverse</h3>
+                            <div class="definition">Sorting lists in ascending order or reversing their order.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">li = [3, 1, 3, 2, 5]
+li.sort()
+li.reverse()</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Count</h3>
+                            <div class="definition">Counting occurrences of an element in a list.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">li = [3, 1, 3, 2, 5]
+li.count(3)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Repeating</h3>
+                            <div class="definition">Creating a list with repeated elements using the * operator.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">li = ["re"] * 3</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="flow-control">
+                    <h2 class="section-header text-xl font-semibold text-white">Flow Control</h2>
+                    <div class="definition">Mechanisms to control the execution flow of a program based on conditions.
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Basic</h3>
+                            <div class="definition">Using if, elif, and else for conditional execution.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">num = 5
+if num > 10:
+    print("num is totally bigger than 10.")
+elif num < 10:
+    print("num is smaller than 10.")
+else:
+    print("num is indeed 10.")</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">One Line (Ternary)</h3>
+                            <div class="definition">Concise conditional expression for assigning values based on a
+                                condition.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">a = 330
+b = 200
+r = "a" if a > b else "b"
+print(r)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">else if</h3>
+                            <div class="definition">Multiple conditions checked sequentially using elif clauses.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">value = True
+if not value:
+    print("Value is False")
+elif value is None:
+    print("Value is None")
+else:
+    print("Value is True")</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">match case</h3>
+                            <div class="definition">Pattern matching for selecting code blocks based on value (Python
+                                3.10+).</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">x = 1
+match x:
+    case 0:
+        print("zero")
+    case 1:
+        print("one")
+    case _:
+        print("multiple")</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="loops">
+                    <h2 class="section-header text-xl font-semibold text-white">Loops</h2>
+                    <div class="definition">Iterative constructs for repeating code over sequences or conditions.</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Basic</h3>
+                            <div class="definition">Iterating over a sequence using a for loop.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">primes = [2, 3, 5, 7]
+for prime in primes:
+    print(prime)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">With Index</h3>
+                            <div class="definition">Using enumerate() to access both index and value during iteration.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">animals = ["dog", "cat", "mouse"]
+for i, value in enumerate(animals):
+    print(i, value)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">While</h3>
+                            <div class="definition">Repeating code while a condition remains true.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">x = 0
+while x < 4:
+    print(x)
+    x += 1</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Break</h3>
+                            <div class="definition">Exiting a loop prematurely when a condition is met.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">x = 0
+for index in range(10):
+    x = index * 10
+    if index == 5:
+        break
+    print(x)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Continue</h3>
+                            <div class="definition">Skipping the current iteration and continuing with the next.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">for index in range(3, 8):
+    x = index * 10
+    if index == 5:
+        continue
+    print(x)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Range</h3>
+                            <div class="definition">Generating a sequence of numbers for iteration using range().</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">for i in range(4):
+    print(i)
+for i in range(4, 8):
+    print(i)
+for i in range(4, 10, 2):
+    print(i)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">With zip()</h3>
+                            <div class="definition">Iterating over multiple sequences in parallel using zip().</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">words = ['Mon', 'Tue', 'Wed']
+nums = [1, 2, 3]
+for w, n in zip(words, nums):
+    print('%d:%s, ' %(n, w))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">for/else</h3>
+                            <div class="definition">Executing code when a for loop completes without breaking.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">nums = [60, 70, 30, 110, 90]
+for n in nums:
+    if n > 100:
+        print("%d is bigger than 100" %n)
+        break
+else:
+    print("Not found!")</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Over Dictionary</h3>
+                            <div class="definition">Iterating over dictionary keys and values using items().</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">dineshdict = {
+    "firstname": "Dinesh",
+    "lastname": "Challa",
+    "age": 30
+}
+x = dineshdict.items()
+print(x)
+for key, value in dineshdict.items():
+    print(f"{key} : : {value}")</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="comprehensions">
+                    <h2 class="section-header text-xl font-semibold text-white">Comprehensions</h2>
+                    <div class="definition">Concise syntax for creating lists or dictionaries from iterables.</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Comprehension List</h3>
+                            <div class="definition">Creating lists using a single line with filtering conditions.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">languages = ["html", "go", "rust", "javascript", "python"]
+newlist = [x for x in languages if "l" not in x]
+print(newlist)
+oldlist = []
+for x in languages:
+    if "l" not in x:
+        oldlist.append(x)
+print(oldlist)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Comprehension Dictionary</h3>
+                            <div class="definition">Creating dictionaries using a single line with key-value mappings.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">languages = ["html", "go", "rust", "javascript", "python"]
+language_dict = {lang: ('l' not in lang) for lang in languages}
+print(language_dict)
+language_dict2 = {}
+for e in languages:
+    if "l" not in e:
+        language_dict2[e] = True
+    else:
+        language_dict2[e] = False
+print(language_dict2)</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="functions">
+                    <h2 class="section-header text-xl font-semibold text-white">Functions</h2>
+                    <div class="definition">Reusable code blocks for performing specific tasks with inputs and outputs.
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Basic</h3>
+                            <div class="definition">Defining a simple function to execute a task.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">def hello_world():
+    print('Hello, World!')</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Return</h3>
+                            <div class="definition">Returning a value from a function for further use.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">def add(x, y):
+    print("x is %s, y is %s" %(x, y))
+    return x + y
+add(5, 6)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Positional Arguments</h3>
+                            <div class="definition">Accepting variable numbers of arguments as a tuple using *args.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">def varargs(*args):
+    return args
+varargs(1, 2, 3)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Keyword Arguments</h3>
+                            <div class="definition">Accepting variable keyword arguments as a dictionary using **kwargs.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">def keyword_args(**kwargs):
+    return kwargs
+keyword_args(big="foot", loch="ness")</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Returning Multiple</h3>
+                            <div class="definition">Returning multiple values as a tuple from a function.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">def swap(x, y):
+    return y, x
+x = 1
+y = 2
+x, y = swap(x, y)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Default Value</h3>
+                            <div class="definition">Setting default parameter values for optional arguments.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">def add(x, y=10):
+    return x + y
+add(5)
+add(5, 20)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Anonymous Functions</h3>
+                            <div class="definition">Defining short, nameless functions using lambda for one-off use.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">(lambda x: x > 2)(3)
+(lambda x, y: x ** 2 + y ** 2)(2, 1)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">@decorator</h3>
+                            <div class="definition">Modifying function behavior using decorators without altering their
+                                code.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">def handle_errors(func):
+    def wrapper(*args, **kwargs):
+        try:
+            return func(*args, **kwargs)
+        except Exception as e:
+            return print(f"Error :  {e}")
+    return wrapper
+@handle_errors
+def divide(a, b):
+    return a / b
+divide(10, 0)</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="modules">
+                    <h2 class="section-header text-xl font-semibold text-white">Modules</h2>
+                    <div class="definition">Reusable libraries or files containing Python code for import and use.</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Import Modules</h3>
+                            <div class="definition">Bringing an entire module into the current namespace.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">import math
+print(math.sqrt(16))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">From a Module</h3>
+                            <div class="definition">Importing specific functions or objects from a module.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">from math import ceil, floor
+print(ceil(3.7))
+print(floor(3.7))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Import All</h3>
+                            <div class="definition">Importing all names from a module into the current namespace.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">from math import *</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Shorten Module</h3>
+                            <div class="definition">Assigning a shorter alias to a module for convenience.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">import math as m
+math.sqrt(16) == m.sqrt(16)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Functions and Attributes</h3>
+                            <div class="definition">Listing all available functions and attributes in a module using
+                                dir().</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">import math
+dir(math)</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="file-handling">
+                    <h2 class="section-header text-xl font-semibold text-white">File Handling</h2>
+                    <div class="definition">Operations for reading, writing, and managing files in Python.</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Read File</h3>
+                            <div class="definition">Reading file contents line by line using a context manager.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">with open("myfile.txt") as file:
+    for line in file:
+        print(line)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">With Line Number</h3>
+                            <div class="definition">Reading a file while tracking line numbers using enumerate().</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">file = open('myfile.txt', 'r')
+for i, line in enumerate(file, start=1):
+    print("Number %s: %s" % (i, line))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Write a String</h3>
+                            <div class="definition">Writing string data to a file using write().</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">contents = {"aa": 12, "bb": 21}
+with open("myfile1.txt", "w+") as file:
+    file.write(str(contents))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Read a String</h3>
+                            <div class="definition">Reading the entire content of a file as a string.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">with open('myfile1.txt', "r+") as file:
+    contents = file.read()
+print(contents)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Write an Object</h3>
+                            <div class="definition">Writing a Python object to a file as JSON using json.dumps().</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">contents = {"aa": 12, "bb": 21}
+with open("myfile2.txt", "w+") as file:
+    file.write(json.dumps(contents))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Read an Object</h3>
+                            <div class="definition">Reading a JSON file back into a Python object using json.load().
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">with open('myfile2.txt', "r+") as file:
+    contents = json.load(file)
+print(contents)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Delete a File</h3>
+                            <div class="definition">Removing a file from the filesystem using os.remove().</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">import os
+os.remove("myfile.txt")</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Check and Delete</h3>
+                            <div class="definition">Checking if a file exists before deleting it to avoid errors.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">import os
+if os.path.exists("myfile.txt"):
+    os.remove("myfile.txt")
+else:
+    print("The file does not exist")</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Delete Folder</h3>
+                            <div class="definition">Removing an empty directory using os.rmdir().</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">import os
+os.rmdir("myfolder")</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="classes">
+                    <h2 class="section-header text-xl font-semibold text-white">Classes & Inheritance</h2>
+                    <div class="definition">Object-oriented programming constructs for defining custom data types and
+                        behaviors.</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Defining</h3>
+                            <div class="definition">Creating a class to define a new object type.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">class MyNewClass:
+    pass
+my = MyNewClass()</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Constructors</h3>
+                            <div class="definition">Initializing class instances with __init__ method.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">class Animal:
+    def __init__(self, voice):
+        self.voice = voice
+cat = Animal('Meow')
+print(cat.voice)
+dog = Animal('Woof')
+print(dog.voice)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Method</h3>
+                            <div class="definition">Defining functions within a class to describe object behavior.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">class Dog:
+    def bark(self):
+        print("Ham-Ham")
+charlie = Dog()
+charlie.bark()</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Class Variables</h3>
+                            <div class="definition">Variables shared across all instances of a class.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">class MyClass:
+    class_variable = "A class variable!"
+print(MyClass.class_variable)
+x = MyClass()
+print(x.class_variable)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Super() Function</h3>
+                            <div class="definition">Calling methods from a parent class in a derived class.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">class ParentClass:
+    def print_test(self):
+        print("Parent Method")
+class ChildClass(ParentClass):
+    def print_test(self):
+        print("Child Method")
+        super().print_test()
+child_instance = ChildClass()
+child_instance.print_test()</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">repr() Method</h3>
+                            <div class="definition">Defining a string representation of an object for printing.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">class Employee:
+    def __init__(self, name):
+        self.name = name
+    def __repr__(self):
+        return self.name
+dinesh = Employee('Dinesh')
+print(dinesh)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">User-defined Exceptions</h3>
+                            <div class="definition">Creating custom exception classes for specific error handling.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">class CustomError(Exception):
+    pass</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Polymorphism</h3>
+                            <div class="definition">Different classes implementing the same method with different
+                                behaviors.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">class ParentClass:
+    def print_self(self):
+        print('A')
+class ChildClass(ParentClass):
+    def print_self(self):
+        print('B')
+obj_A = ParentClass()
+obj_B = ChildClass()
+obj_A.print_self()
+obj_B.print_self()</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Overriding</h3>
+                            <div class="definition">Redefining a parent class method in a child class.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">class ParentClass:
+    def print_self(self):
+        print("Parent")
+class ChildClass(ParentClass):
+    def print_self(self):
+        print("Child")
+child_instance = ChildClass()
+child_instance.print_self()</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Inheritance</h3>
+                            <div class="definition">Creating a class that inherits attributes and methods from another
+                                class.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">class Animal:
+    def __init__(self, name, legs):
+        self.name = name
+        self.legs = legs
+class Dog(Animal):
+    def sound(self):
+        print("Woof!")
+Yoki = Dog("Yoki", 4)
+print(Yoki.name)
+print(Yoki.legs)
+Yoki.sound()</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">@staticmethod</h3>
+                            <div class="definition">Defining methods that don't require instance access, callable on the
+                                class.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">class MyClass:
+    @staticmethod
+    def greet(name):
+        return f"Hello, {name}!"
+print(MyClass.greet("Alice"))
+obj = MyClass()
+print(obj.greet("Bob"))</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="type-hints">
+                    <h2 class="section-header text-xl font-semibold text-white">Type Hints (Since Python 3.5)</h2>
+                    <div class="definition">Annotations for specifying variable and function types to improve code
+                        clarity.</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Variable & Parameter</h3>
+                            <div class="definition">Annotating variables and function parameters with expected types.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">string: str = "ha"
+times: int = 3
+result: str = 1 + 2
+print(result)
+def say(name: str, start: str = "Hi"):
+    return start + ", " + name
+print(say("Python"))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Built-in Data Type</h3>
+                            <div class="definition">Using typing module to specify complex data types like dictionaries
+                                and tuples.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">from typing import Dict, Tuple, List
+bill: Dict[str, float] = {
+    "apple": 3.14,
+    "watermelon": 15.92,
+    "pineapple": 6.53,
+}
+completed: Tuple[str] = ("DONE",)
+succeeded: Tuple[int, str] = (1, "SUCCESS")
+statuses: Tuple[str, ...] = (
+    "DONE", "SUCCESS", "FAILED", "ERROR",
+)
+codes: List[int] = (0, 1, -1, -2)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Built-in Data Type (3.10+)</h3>
+                            <div class="definition">Simplified type annotations for built-in types (Python 3.10+).</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">bill: dict[str, float] = {
+    "apple": 3.14,
+    "watermelon": 15.92,
+    "pineapple": 6.53,
+}
+completed: tuple[str] = ("DONE",)
+succeeded: tuple[int, str] = (1, "SUCCESS")
+statuses: tuple[str, ...] = (
+    "DONE", "SUCCESS", "FAILED", "ERROR",
+)
+codes: list[int] = (0, 1, -1, -2)</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Positional Argument</h3>
+                            <div class="definition">Specifying types for variable positional arguments using *args.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">def calc_summary(*args: int):
+    return sum(args)
+print(calc_summary(3, 1, 4))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Returned</h3>
+                            <div class="definition">Annotating the return type of a function.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">def say_hello(name) -> str:
+    return "Hello, " + name
+var = "Python"
+print(say_hello(var))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Union Returned</h3>
+                            <div class="definition">Specifying multiple possible return types using Union.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">from typing import Union
+def resp200(meaningful) -> Union[int, str]:
+    return "OK" if meaningful else 200</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Keyword Argument</h3>
+                            <div class="definition">Specifying types for variable keyword arguments using **kwargs.
+                            </div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">def calc_summary(**kwargs: int):
+    return sum(kwargs.values())
+print(calc_summary(a=1, b=2))</pre>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2">Multiple Returns</h3>
+                            <div class="definition">Annotating functions that return multiple values as a tuple.</div>
+                            <div class="code-block">
+                                <button class="copy-btn">Copy</button>
+                                <pre class="text-gray-200">def resp200() -> (int, str):
+    return 200, "OK"    </pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <div class="support-section">
+            <h2 align="center">
+                <p align="center" style="color:#5fff6d; font-weight:bold;">If you find this cheat sheet helpful,
+                    consider supporting me: 🙏</p>
+            </h2>
+            <p align="center">
+                <a href="https://buymeacoffee.com/dk7774496g" target="_blank"><img
+                        src="https://cdn.buymeacoffee.com/buttons/default-orange.png" alt="Buy Me A Coffee" height="30"
+                        width="140" style="border-radius:2px" /></a>
+                <br>
+                <a href="https://payviaupi.com/dinesh" target="_blank"><img
+                        src="https://indiadesignsystem.bombaydc.com/assets/india-designs/display/UPI/color.svg"
+                        alt="Pay via UPI" height="23" width="140"
+                        style="border-radius:2px; background-color: white;" /></a>
+            </p>
+            <hr>
+            <p align="center" style="color:#5fff6d; font-weight:bold;">Developed with ❤️ in India 🇮🇳</p>
+        </div>
+        <footer class="footer">
+            <p>&copy; 2025 Dinesh Chowdary. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
